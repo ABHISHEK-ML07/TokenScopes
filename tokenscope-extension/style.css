@@ -1,0 +1,47 @@
+body{
+  font-family:Segoe UI,Arial,sans-serif;
+  width:360px;
+  margin:0;
+  padding:12px;
+  background:#0f172a;
+  color:#fff;
+}
+h3{margin:0 0 8px 0}
+textarea, select{
+  width:100%;
+  box-sizing:border-box;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#111827;
+  color:#fff;
+  padding:10px;
+  outline:none;
+  margin-top:8px;
+}
+button{
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  border:0;
+  border-radius:10px;
+  background:#2563eb;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover{background:#1d4ed8}
+.card{
+  margin-top:10px;
+  padding:10px;
+  background:#111827;
+  border:1px solid #334155;
+  border-radius:12px;
+}
+.muted{color:#94a3b8;font-size:12px}
+.high{background:linear-gradient(135deg,#ef4444,#fb7185);color:white;padding:2px 6px;border-radius:6px;margin:2px;display:inline-block}
+.medium{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:white;padding:2px 6px;border-radius:6px;margin:2px;display:inline-block}
+.low{background:#334155;color:#cbd5e1;padding:2px 6px;border-radius:6px;margin:2px;display:inline-block}
+.copy{
+  background:#10b981;
+}
+.copy:hover{background:#059669}

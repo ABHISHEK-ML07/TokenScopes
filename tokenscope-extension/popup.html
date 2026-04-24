@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenScope</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h3>🔥 TokenScope</h3>
+
+  <textarea id="prompt" rows="5" placeholder="Paste prompt here..."></textarea>
+
+  <select id="model">
+    <option value="gpt-4o-mini">gpt-4o-mini</option>
+    <option value="gpt-4o">gpt-4o</option>
+  </select>
+
+  <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;">
+    <input type="checkbox" id="compare" />
+    Compare optimized vs original
+  </label>
+
+  <button id="analyzeBtn">Analyze</button>
+
+  <div id="result"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

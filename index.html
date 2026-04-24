@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>TokenScope</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Segoe UI,Arial;
+      background:#0f172a;
+      color:#fff;
+    }
+
+    .wrap{
+      max-width:900px;
+      margin:auto;
+      padding:20px;
+    }
+
+    textarea{
+      width:100%;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid #334155;
+      background:#111827;
+      color:white;
+    }
+
+    button{
+      margin-top:10px;
+      padding:10px;
+      background:#2563eb;
+      border:none;
+      border-radius:10px;
+      color:white;
+      cursor:pointer;
+    }
+
+    .box{
+      background:#111827;
+      border:1px solid #334155;
+      padding:10px;
+      margin-top:10px;
+      border-radius:10px;
+    }
+
+    .high{background:red;padding:3px 6px;border-radius:6px;margin:2px}
+    .medium{background:orange;padding:3px 6px;border-radius:6px;margin:2px}
+    .low{background:#334155;padding:3px 6px;border-radius:6px;margin:2px}
+
+    .muted{color:#94a3b8;font-size:12px}
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <h2>🚀 TokenScope</h2>
+
+  <textarea id="prompt" rows="6" placeholder="Enter prompt..."></textarea>
+
+  <button onclick="analyze()">Analyze</button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+function escapeHtml(str) {
+  return str
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;");
+}
+
+function renderHeatmap(text, importance){
+  const words = text.match(/\b\w+\b|[^\w\s]/g) || [];
+
+  return words.map(w=>{
+    const meta = importance[w] || importance[w.charAt(0).toUpperCase()+w.slice(1)] || {level:"LOW"};
+
+    let cls = "low";
+    if(meta.level==="HIGH") cls="high";
+    else if(meta.level==="MEDIUM") cls="medium";
+
+    return `<span class="${cls}">${escapeHtml(w)}</span>`;
+  }).join(" ");
+}
+
+async function analyze(){
+
+  const prompt = document.getElementById("prompt").value;
+  const result = document.getElementById("result");
+
+  result.innerHTML = "⏳ Loading...";
+
+  try{
+    const res = await fetch("http://127.0.0.1:8000/analyze",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        prompt:prompt,
+        model:"openai/gpt-4o-mini"
+      })
+    });
+
+    const data = await res.json();
+
+    let html = `
+      <div class="box">
+        <b>Prompt tokens:</b> ${data.prompt_tokens}<br>
+        <b>Response tokens:</b> ${data.response_tokens}<br>
+        <b>Total tokens:</b> ${data.total_tokens}<br>
+        <b>Cost:</b> $${data.cost}
+      </div>
+
+      <div class="box">
+        <b>Heatmap</b><br><br>
+        ${renderHeatmap(prompt, data.importance)}
+      </div>
+
+      <div class="box">
+        <b>Optimized Prompt</b><br><br>
+        ${escapeHtml(data.optimized_prompt)}
+        <div class="muted">Tokens saved: ${data.tokens_saved}</div>
+      </div>
+    `;
+
+    result.innerHTML = html;
+
+  }catch(e){
+    result.innerHTML = "❌ Error connecting backend";
+    console.error(e);
+  }
+}
+</script>
+
+</body>
+</html>
